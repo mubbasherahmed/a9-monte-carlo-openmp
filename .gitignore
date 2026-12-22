@@ -1,0 +1,9 @@
+# build output
+bin/
+# Python / Node
+__pycache__/
+node_modules/
+# Office lock files
+~$*
+# separate project, not part of A9
+ember/

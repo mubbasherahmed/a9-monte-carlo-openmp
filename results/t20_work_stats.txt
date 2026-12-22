@@ -1,0 +1,1 @@
+﻿deliveries per chase: mean 119.06  sd 7.29  min 28  max 135  (2000000 chases)

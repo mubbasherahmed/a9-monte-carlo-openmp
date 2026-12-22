@@ -1,0 +1,76 @@
+== 1. Per-block version is bit-identical to the sequential reference ==
+PASS t20    p= 1 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p= 1 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p= 1 guided:4  0.361730000000 vs seq 0.361730000000
+PASS t20    p= 2 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p= 2 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p= 2 guided:4  0.361730000000 vs seq 0.361730000000
+PASS t20    p= 4 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p= 4 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p= 4 guided:4  0.361730000000 vs seq 0.361730000000
+PASS t20    p= 6 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p= 6 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p= 6 guided:4  0.361730000000 vs seq 0.361730000000
+PASS t20    p= 8 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p= 8 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p= 8 guided:4  0.361730000000 vs seq 0.361730000000
+PASS t20    p=12 static    0.361730000000 vs seq 0.361730000000
+PASS t20    p=12 dynamic   0.361730000000 vs seq 0.361730000000
+PASS t20    p=12 guided:4  0.361730000000 vs seq 0.361730000000
+PASS option p= 1 static    8.027060682907 vs seq 8.027060682907
+PASS option p= 1 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p= 1 guided:4  8.027060682907 vs seq 8.027060682907
+PASS option p= 2 static    8.027060682907 vs seq 8.027060682907
+PASS option p= 2 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p= 2 guided:4  8.027060682907 vs seq 8.027060682907
+PASS option p= 4 static    8.027060682907 vs seq 8.027060682907
+PASS option p= 4 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p= 4 guided:4  8.027060682907 vs seq 8.027060682907
+PASS option p= 6 static    8.027060682907 vs seq 8.027060682907
+PASS option p= 6 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p= 6 guided:4  8.027060682907 vs seq 8.027060682907
+PASS option p= 8 static    8.027060682907 vs seq 8.027060682907
+PASS option p= 8 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p= 8 guided:4  8.027060682907 vs seq 8.027060682907
+PASS option p=12 static    8.027060682907 vs seq 8.027060682907
+PASS option p=12 dynamic   8.027060682907 vs seq 8.027060682907
+PASS option p=12 guided:4  8.027060682907 vs seq 8.027060682907
+
+== 2. Every version agrees with the sequential baseline within 3 standard errors ==
+PASS t20    perthread     p= 2 |diff|=0.000745  3SE=0.001442
+PASS t20    perthread     p=12 |diff|=0.000072  3SE=0.001442
+PASS t20    perblock      p= 2 |diff|=0.000461  3SE=0.001442
+PASS t20    perblock      p=12 |diff|=0.000461  3SE=0.001442
+PASS t20    shared_atomic p= 2 |diff|=0.001735  3SE=0.004560
+PASS t20    shared_atomic p=12 |diff|=0.000555  3SE=0.004557
+PASS t20    shared_crit   p= 2 |diff|=0.001045  3SE=0.004559
+PASS t20    shared_crit   p=12 |diff|=0.000540  3SE=0.004559
+ok   t20    shared_rand   p= 2 |diff|=0.000945  3SE=0.004557  (demonstration, not counted)
+ok   t20    shared_rand   p=12 |diff|=0.002580  3SE=0.004562  (demonstration, not counted)
+PASS option perthread     p= 2 |diff|=0.002115  3SE=0.012516
+PASS option perthread     p=12 |diff|=0.004828  3SE=0.012517
+PASS option perblock      p= 2 |diff|=0.005535  3SE=0.012516
+PASS option perblock      p=12 |diff|=0.005535  3SE=0.012516
+PASS option shared_atomic p= 2 |diff|=0.010652  3SE=0.039602
+PASS option shared_atomic p=12 |diff|=0.006496  3SE=0.039610
+PASS option shared_crit   p= 2 |diff|=0.003101  3SE=0.039627
+PASS option shared_crit   p=12 |diff|=0.003164  3SE=0.039605
+ok   option shared_rand   p= 2 |diff|=0.003861  3SE=0.039615  (demonstration, not counted)
+BAD  option shared_rand   p=12 |diff|=0.042748  3SE=0.039591  (demonstration, not counted)
+
+== 3. Option price vs exact Black-Scholes value 8.021352 ==
+PASS seq        8.022633 +- 0.001319  (z = +0.97)
+PASS perthread  8.019254 +- 0.001319  (z = -1.59)
+PASS perblock   8.021611 +- 0.001319  (z = +0.20)
+
+== 4. Spread over 30 seeds vs reported standard error (t20, p=12, 200k trials) ==
+PASS perthread     stdev/SE = 0.91
+PASS perblock      stdev/SE = 1.08
+PASS shared_atomic stdev/SE = 0.89
+PASS shared_crit   stdev/SE = 1.10
+BAD  shared_rand   stdev/SE = 0.29  (demonstration, not counted)
+
+== 4b. shared_rand: does the seed change the answer? ==
+     seed=1 -> 0.361400   seed=999 -> 0.361258   (perthread differs by ~1 SE = 0.001387)
+
+failures: 0

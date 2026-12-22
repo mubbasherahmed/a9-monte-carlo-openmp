@@ -1,0 +1,100 @@
+== scaling ==
+  scaling   t20    seq           p= 1 -            n=  2,000,000 last=3.173s
+  scaling   t20    perthread     p= 1 static       n=  2,000,000 last=3.100s
+  scaling   t20    perthread     p= 2 static       n=  2,000,000 last=1.661s
+  scaling   t20    perthread     p= 3 static       n=  2,000,000 last=1.115s
+  scaling   t20    perthread     p= 4 static       n=  2,000,000 last=0.900s
+  scaling   t20    perthread     p= 5 static       n=  2,000,000 last=0.731s
+  scaling   t20    perthread     p= 6 static       n=  2,000,000 last=0.657s
+  scaling   t20    perthread     p= 8 static       n=  2,000,000 last=0.459s
+  scaling   t20    perthread     p=10 static       n=  2,000,000 last=0.394s
+  scaling   t20    perthread     p=12 static       n=  2,000,000 last=0.393s
+  scaling   t20    perblock      p= 1 static       n=  2,000,000 last=3.029s
+  scaling   t20    perblock      p= 2 static       n=  2,000,000 last=1.645s
+  scaling   t20    perblock      p= 3 static       n=  2,000,000 last=1.193s
+  scaling   t20    perblock      p= 4 static       n=  2,000,000 last=0.934s
+  scaling   t20    perblock      p= 5 static       n=  2,000,000 last=0.744s
+  scaling   t20    perblock      p= 6 static       n=  2,000,000 last=0.657s
+  scaling   t20    perblock      p= 8 static       n=  2,000,000 last=0.478s
+  scaling   t20    perblock      p=10 static       n=  2,000,000 last=0.388s
+  scaling   t20    perblock      p=12 static       n=  2,000,000 last=0.378s
+  scaling   option seq           p= 1 -            n=100,000,000 last=4.159s
+  scaling   option perthread     p= 1 static       n=100,000,000 last=4.117s
+  scaling   option perthread     p= 2 static       n=100,000,000 last=2.362s
+  scaling   option perthread     p= 3 static       n=100,000,000 last=1.636s
+  scaling   option perthread     p= 4 static       n=100,000,000 last=1.279s
+  scaling   option perthread     p= 5 static       n=100,000,000 last=1.072s
+  scaling   option perthread     p= 6 static       n=100,000,000 last=0.874s
+  scaling   option perthread     p= 8 static       n=100,000,000 last=0.667s
+  scaling   option perthread     p=10 static       n=100,000,000 last=0.564s
+  scaling   option perthread     p=12 static       n=100,000,000 last=0.569s
+  scaling   option perblock      p= 1 static       n=100,000,000 last=4.056s
+  scaling   option perblock      p= 2 static       n=100,000,000 last=2.479s
+  scaling   option perblock      p= 3 static       n=100,000,000 last=1.786s
+  scaling   option perblock      p= 4 static       n=100,000,000 last=1.355s
+  scaling   option perblock      p= 5 static       n=100,000,000 last=1.118s
+  scaling   option perblock      p= 6 static       n=100,000,000 last=0.871s
+  scaling   option perblock      p= 8 static       n=100,000,000 last=0.685s
+  scaling   option perblock      p=10 static       n=100,000,000 last=0.580s
+  scaling   option perblock      p=12 static       n=100,000,000 last=0.554s
+== shared ==
+  shared    t20    seq           p= 1 -            n=    200,000 last=0.285s
+  shared    t20    perthread     p= 1 static       n=    200,000 last=0.284s
+  shared    t20    perthread     p= 2 static       n=    200,000 last=0.176s
+  shared    t20    perthread     p= 4 static       n=    200,000 last=0.096s
+  shared    t20    perthread     p= 6 static       n=    200,000 last=0.062s
+  shared    t20    perthread     p= 8 static       n=    200,000 last=0.046s
+  shared    t20    perthread     p=12 static       n=    200,000 last=0.049s
+  shared    t20    shared_atomic p= 1 static       n=    200,000 last=0.492s
+  shared    t20    shared_atomic p= 2 static       n=    200,000 last=0.390s
+  shared    t20    shared_atomic p= 4 static       n=    200,000 last=0.414s
+  shared    t20    shared_atomic p= 6 static       n=    200,000 last=0.441s
+  shared    t20    shared_atomic p= 8 static       n=    200,000 last=0.424s
+  shared    t20    shared_atomic p=12 static       n=    200,000 last=0.393s
+  shared    t20    shared_crit   p= 1 static       n=    200,000 last=0.421s
+  shared    t20    shared_crit   p= 2 static       n=    200,000 last=1.033s
+  shared    t20    shared_crit   p= 4 static       n=    200,000 last=0.972s
+  shared    t20    shared_crit   p= 6 static       n=    200,000 last=1.194s
+  shared    t20    shared_crit   p= 8 static       n=    200,000 last=1.277s
+  shared    t20    shared_crit   p=12 static       n=    200,000 last=1.323s
+  shared    t20    shared_rand   p= 1 static       n=    200,000 last=0.600s
+  shared    t20    shared_rand   p= 2 static       n=    200,000 last=0.355s
+  shared    t20    shared_rand   p= 4 static       n=    200,000 last=0.200s
+  shared    t20    shared_rand   p= 6 static       n=    200,000 last=0.120s
+  shared    t20    shared_rand   p= 8 static       n=    200,000 last=0.092s
+  shared    t20    shared_rand   p=12 static       n=    200,000 last=0.089s
+== schedule ==
+  schedule  t20    perthread     p= 6 static       n=  2,000,000 last=0.643s
+  schedule  t20    perthread     p=12 static       n=  2,000,000 last=0.379s
+  schedule  t20    perthread     p= 6 static:1     n=  2,000,000 last=0.661s
+  schedule  t20    perthread     p=12 static:1     n=  2,000,000 last=0.416s
+  schedule  t20    perthread     p= 6 dynamic:1    n=  2,000,000 last=0.769s
+  schedule  t20    perthread     p=12 dynamic:1    n=  2,000,000 last=0.556s
+  schedule  t20    perthread     p= 6 dynamic:64   n=  2,000,000 last=0.628s
+  schedule  t20    perthread     p=12 dynamic:64   n=  2,000,000 last=0.405s
+  schedule  t20    perthread     p= 6 dynamic:4096 n=  2,000,000 last=0.615s
+  schedule  t20    perthread     p=12 dynamic:4096 n=  2,000,000 last=0.456s
+  schedule  t20    perthread     p= 6 guided       n=  2,000,000 last=0.653s
+  schedule  t20    perthread     p=12 guided       n=  2,000,000 last=0.437s
+== accuracy ==
+  T20 reference p = 0.361845 +- 0.000034
+  accuracy  t20    n=      1,000 done
+  accuracy  t20    n=      3,000 done
+  accuracy  t20    n=     10,000 done
+  accuracy  t20    n=     30,000 done
+  accuracy  t20    n=    100,000 done
+  accuracy  t20    n=    300,000 done
+  accuracy  t20    n=  1,000,000 done
+  accuracy  t20    n=  3,000,000 done
+  accuracy  t20    n= 10,000,000 done
+  accuracy  option n=      1,000 done
+  accuracy  option n=      3,000 done
+  accuracy  option n=     10,000 done
+  accuracy  option n=     30,000 done
+  accuracy  option n=    100,000 done
+  accuracy  option n=    300,000 done
+  accuracy  option n=  1,000,000 done
+  accuracy  option n=  3,000,000 done
+  accuracy  option n= 10,000,000 done
+  accuracy  option n= 30,000,000 done
+  accuracy  option n=100,000,000 done

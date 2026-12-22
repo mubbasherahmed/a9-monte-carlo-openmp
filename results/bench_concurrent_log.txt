@@ -1,0 +1,13 @@
+== concurrent ==
+  concurrent t20    k= 2 done
+  concurrent t20    k= 4 done
+  concurrent t20    k= 6 done
+  concurrent t20    k= 8 done
+  concurrent t20    k=10 done
+  concurrent t20    k=12 done
+  concurrent option k= 2 done
+  concurrent option k= 4 done
+  concurrent option k= 6 done
+  concurrent option k= 8 done
+  concurrent option k=10 done
+  concurrent option k=12 done
