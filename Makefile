@@ -12,7 +12,7 @@ bin/mc_par$(EXE): src/mc_par.cpp src/common.hpp src/models.hpp src/rng.hpp | bin
 	$(CXX) $(CXXFLAGS) -fopenmp -o $@ src/mc_par.cpp
 
 bin:
-	mkdir -p bin
+	mkdir bin
 
 clean:
 	rm -rf bin
